@@ -103,6 +103,8 @@
       "adobe-dng-converter"
 
       # Dev Tools
+      "antigravity"
+      "antigravity-cli"
       "switchhosts"
       "xcodes-app"
       "orbstack"
