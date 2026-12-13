@@ -47,7 +47,8 @@
 
       # Database System
       "duckdb"
-      "postgresql@18"
+      "mariadb"
+      "postgresql@19"
       "redis"
     ];
     casks = [
