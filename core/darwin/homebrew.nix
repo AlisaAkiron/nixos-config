@@ -47,7 +47,7 @@
 
       # Database System
       "duckdb"
-      "mariadb"
+      "mysql-client@8.4"
       "postgresql@19"
       "redis"
     ];
