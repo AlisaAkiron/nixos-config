@@ -23,7 +23,7 @@
     zip
     unzip
     gzip
-    ouch
+    (ouch.override { enableUnfree = true; }) # RAR extraction
 
     # utils
     gnumake

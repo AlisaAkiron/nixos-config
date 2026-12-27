@@ -25,5 +25,33 @@
             old.preCheck;
       });
     })
+
+    # platformio-core 6.2.0 pins marshmallow to 3.26.1, whose pyproject.toml
+    # requires flit_core<4, failing against nixpkgs's flit-core 4.2.0.
+    # Relax the build-system constraint on platformio-core's private marshmallow.
+    # Remove once https://github.com/NixOS/nixpkgs/issues/607150 is fixed upstream.
+    (final: prev: {
+      platformio-core = prev.platformio-core.override {
+        python3 = prev.python3 // {
+          override =
+            args:
+            prev.python3.override (
+              args
+              // {
+                packageOverrides = final.lib.composeExtensions (args.packageOverrides or (_: _: { })) (
+                  _pyFinal: pyPrev: {
+                    marshmallow = pyPrev.marshmallow.overridePythonAttrs (old: {
+                      postPatch = (old.postPatch or "") + ''
+                        substituteInPlace pyproject.toml \
+                          --replace-fail 'flit_core<4' 'flit_core'
+                      '';
+                    });
+                  }
+                );
+              }
+            );
+        };
+      };
+    })
   ];
 }
