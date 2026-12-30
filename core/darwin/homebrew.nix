@@ -21,6 +21,7 @@
       "espressif/eim"
       "abue-ammar/tinycast"
       "distroav/tap"
+      "owo-network/brew"
     ];
     brews = [
       # Network
@@ -38,6 +39,7 @@
       "espressif/eim/eim" # Espressif IoT Development Framework (ESP-IDF) Manager
       "cmake" # Build system (required by many C/C++ projects and also EIM)
       "rustup" # Rust Toolchain Installer (for global rust environment)
+      "owo-network/brew/tokens" # Token tracking
 
       # Libraries
       "sox" # Audio processing (required by Claude Code)
