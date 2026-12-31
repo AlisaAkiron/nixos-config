@@ -37,11 +37,7 @@
         intel-media-driver # For Broadwell (2014) or newer processors. LIBVA_DRIVER_NAME=iHD
         libva-vdpau-driver # vaapiVdpau
         intel-compute-runtime # OpenCL filter support (hardware tonemapping and subtitle burn-in)
-        intel-ocl # OpenCL support
         vpl-gpu-rt # QSV on 11th gen or newer
-      ];
-      extraPackages32 = with pkgs; [
-        intel-media-drivere
       ];
     };
   };
